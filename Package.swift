@@ -9,7 +9,8 @@ let llamaVersion = "b6871"
 
 var packageDependencies: [Package.Dependency] = [
     .package(url: "https://github.com/apple/swift-argument-parser.git", .upToNextMinor(from: "1.4.0")),
-    .package(url: "https://github.com/huggingface/swift-jinja", .upToNextMinor(from: "2.0.0")),
+    .package(url: "https://github.com/huggingface/swift-jinja.git", from: "2.0.0"),
+    .package(url: "https://github.com/apple/swift-collections.git", from: "1.0.0"),
     .package(url: "https://github.com/swiftlang/swift-syntax", from: "600.0.0")
 ]
 
@@ -58,7 +59,8 @@ var packageTargets: [Target] = [
         name: "LocalLLMClientCore", 
         dependencies: [
             "LocalLLMClientUtility",
-            .product(name: "Jinja", package: "swift-jinja")
+            .product(name: "Jinja", package: "swift-jinja"),
+            .product(name: "OrderedCollections", package: "swift-collections")
         ]
     ),
 
